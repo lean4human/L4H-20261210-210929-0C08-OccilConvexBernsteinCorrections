@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210929-0C08-OccilConvexBernsteinCorrections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 1$, use the normalized Bernstein basis and sampling operator\n$$\nb_{n,j}(x)=\\binom nj x^j(1-x)^{n-j},\\qquad\nB_n f(x)=\\sum_{j=0}^n f(j/n)b_{n,j}(x).\n$$\nShow that each of Occil’s two universal claims is false. In each claim the corrected polynomials $g_n$, for $n=2^k$ and $k\\ge 1$, are asserted to have a representation in Bernstein form of degree $n$, to satisfy $g_n(x)\\le f(x)$ on $[0,1]$ and $g_n(x)\\to f(x)$ at every $x\\in[0,1]$, and to have increments with a nonnegative Bernstein coefficient vector at representation degree exactly $2n$. That last condition means\n$$\ng_{2n}(x)-g_n(x)=\\sum_{j=0}^{2n} a_j b_{2n,j}(x),\\qquad a_j\\ge 0\\quad(0\\le j\\le 2n),\n$$\nas a polynomial identity.\n\n1. **Maximum-error correction.** For every convex $f:[0,1]\\to(0,1]$, the maxima in\n   $$g_n=B_n f-\\max_{\\lambda\\in[0,1]}|B_n f(\\lambda)-f(\\lambda)|$$\n   exist at all the indicated scales and the corrected sequence has the stated properties.\n2. **Midpoint-error correction.** For every such $f$ symmetric about $1/2$, the sequence\n   $$g_n=B_n f-|B_n f(1/2)-f(1/2)|$$\n   has the stated properties.",
+          "title": "Occil’s two convex Bernstein correction conjectures",
+          "value": "Bernoulli factory constructions can require nonnegative coefficients at a prescribed Bernstein degree. These two claims test that requirement for maximum-error and midpoint-error corrections of the sampling polynomial of a convex function."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 1$，采用归一化的 Bernstein 基及采样算子\n$$\nb_{n,j}(x)=\\binom nj x^j(1-x)^{n-j},\\qquad\nB_n f(x)=\\sum_{j=0}^n f(j/n)b_{n,j}(x).\n$$\n证明 Occil 的下列两个全称断言分别为假。每个断言都要求对 $n=2^k$、$k\\ge 1$，修正后的多项式 $g_n$ 可表示为 $n$ 次 Bernstein 形式，在 $[0,1]$ 上满足 $g_n(x)\\le f(x)$ 并在每一点 $x\\in[0,1]$ 满足 $g_n(x)\\to f(x)$，且相邻尺度之差在恰为 $2n$ 次的 Bernstein 表示中系数均非负。最后一项要求存在如下多项式恒等式\n$$\ng_{2n}(x)-g_n(x)=\\sum_{j=0}^{2n} a_j b_{2n,j}(x),\\qquad a_j\\ge 0\\quad(0\\le j\\le 2n).\n$$\n\n1. **最大误差修正。** 对每个凸函数 $f:[0,1]\\to(0,1]$，下式中的最大值在所有指定尺度上都能取到，而且修正序列具有上述性质。\n   $$g_n=B_n f-\\max_{\\lambda\\in[0,1]}|B_n f(\\lambda)-f(\\lambda)|.$$\n2. **中点误差修正。** 对每个还关于 $1/2$ 对称的这类函数 $f$，下列序列具有上述性质。\n   $$g_n=B_n f-|B_n f(1/2)-f(1/2)|.$$",
+          "title": "Occil 的两种凸函数 Bernstein 修正猜想",
+          "value": "伯努利工厂的构造可能要求指定次数的 Bernstein 表示具有非负系数。两个断言分别考察凸函数采样多项式采用最大误差和中点误差修正后是否满足这一要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Occil"
+        ],
+        "locator": "Open Questions on the Bernoulli Factory Problem, Other Questions, unnumbered quotation introduced by “On the statement” in the December 9, 2026 version",
+        "path": "README.md",
+        "prior_credit": "Peter Occil posed the two claims. In the December 9, 2026 version he credits Jessica Taylor with a quadratic counterexample communicated on November 3 and cites Haobo Ma and Wenlin Zhang for a broader family.",
+        "revision": "aa56f3e6eb0b2b62ad1a9238ede061b369e1e58f",
+        "sha256": "268d34bc2d8ceb73b7c93f516847764dc9534816cbcbc121e334ea0808e7773a"
+      },
+      "state": "preparing",
+      "target_digest": "889abb8d4e557fb213ed7368ca29facd089c3fb02d047fc205c1a8f60e42bc37"
+    }
+  }
 }
