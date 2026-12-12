@@ -26,10 +26,10 @@ def wishpool_target_prop : Prop :=
       nonnegativeCoefficients (2 * 2 ^ k) (g (k + 1) - g k)) ∧
     (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε →
       ∃ K : ℕ, 1 ≤ K ∧ ∀ k : ℕ, K ≤ k → |(g k).eval x - f x| < ε)
-  (¬ (∀ f : ℝ → ℝ, admissible f →
+  (∀ f : ℝ → ℝ, admissible f →
     ∃ errors : ℕ → ℝ,
       (∀ k : ℕ, 1 ≤ k → maxError f (2 ^ k) (errors k)) ∧
-      approximation f (fun k => bernstein (2 ^ k) f - C (errors k)))) ∧
-  (¬ (∀ f : ℝ → ℝ, admissible f →
+      approximation f (fun k => bernstein (2 ^ k) f - C (errors k))) ∧
+  (∀ f : ℝ → ℝ, admissible f →
     (∀ x ∈ Set.Icc (0 : ℝ) 1, f (1 - x) = f x) →
-    approximation f (fun k => bernstein (2 ^ k) f - C (midpointError f (2 ^ k)))))
+    approximation f (fun k => bernstein (2 ^ k) f - C (midpointError f (2 ^ k))))
