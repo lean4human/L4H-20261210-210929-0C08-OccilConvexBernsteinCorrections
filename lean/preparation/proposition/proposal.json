@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge 1$, use the normalized Bernstein basis and sampling operator\n$$\nb_{n,j}(x)=\\binom nj x^j(1-x)^{n-j},\\qquad\nB_n f(x)=\\sum_{j=0}^n f(j/n)b_{n,j}(x).\n$$",
+      "id": "normalized-sampling",
+      "lean_fragment": "  let bernstein (n : ℕ) (f : ℝ → ℝ) : ℝ[X] :=\n    ∑ j ∈ range (n + 1), C (f ((j : ℝ) / n)) * bernsteinPolynomial ℝ n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\nThe function is real-valued with $0<f(x)\\le 1$ for every $x\\in[0,1]$. Convexity means\n$$\nf(tx+(1-t)y)\\le t f(x)+(1-t)f(y)\n\\qquad(x,y,t\\in[0,1]).\n$$",
+      "id": "admissible-convex-functions",
+      "lean_fragment": "  let admissible (f : ℝ → ℝ) : Prop :=\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x ∧ f x ≤ 1) ∧\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ Set.Icc (0 : ℝ) 1,\n      ∀ t ∈ Set.Icc (0 : ℝ) 1, f (t * x + (1 - t) * y) ≤ t * f x + (1 - t) * f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the corrected polynomials $g_n$, for $n=2^k$ and $k\\ge 1$, are asserted to have a representation in Bernstein form of degree $n$, to satisfy $g_n(x)\\le f(x)$ on $[0,1]$",
+      "id": "dyadic-representation-and-lower-bound",
+      "lean_fragment": "  let approximation (f : ℝ → ℝ) (g : ℕ → ℝ[X]) : Prop :=\n    (∀ k : ℕ, 1 ≤ k →\n      (∃ a : Fin (2 ^ k + 1) → ℝ, g k = realization (2 ^ k) a) ∧\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, (g k).eval x ≤ f x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Occil describes convergence from below. The formalization interprets this as pointwise convergence with the corrected polynomials lying below the function.",
+      "id": "pointwise-convergence",
+      "lean_fragment": "      (∀ x ∈ Set.Icc (0 : ℝ) 1, (g k).eval x ≤ f x) ∧\n      nonnegativeCoefficients (2 * 2 ^ k) (g (k + 1) - g k)) ∧\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε →\n      ∃ K : ℕ, 1 ≤ K ∧ ∀ k : ℕ, K ≤ k → |(g k).eval x - f x| < ε)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to have increments with a nonnegative Bernstein coefficient vector at representation degree exactly $2n$. That last condition means\n$$\ng_{2n}(x)-g_n(x)=\\sum_{j=0}^{2n} a_j b_{2n,j}(x),\\qquad a_j\\ge 0\\quad(0\\le j\\le 2n),\n$$\nas a polynomial identity.",
+      "id": "exact-doubling-increment",
+      "lean_fragment": "  let realization (d : ℕ) (a : Fin (d + 1) → ℝ) : ℝ[X] :=\n    ∑ j : Fin (d + 1), C (a j) * bernsteinPolynomial ℝ d j\n  let nonnegativeCoefficients (d : ℕ) (p : ℝ[X]) : Prop :=\n    ∃ a : Fin (d + 1) → ℝ, p = realization d a ∧ ∀ j, 0 ≤ a j\n  let approximation (f : ℝ → ℝ) (g : ℕ → ℝ[X]) : Prop :=\n    (∀ k : ℕ, 1 ≤ k →\n      (∃ a : Fin (2 ^ k + 1) → ℝ, g k = realization (2 ^ k) a) ∧\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, (g k).eval x ≤ f x) ∧\n      nonnegativeCoefficients (2 * 2 ^ k) (g (k + 1) - g k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. **Maximum-error correction.** For every convex $f:[0,1]\\to(0,1]$, the maxima in\n   $$g_n=B_n f-\\max_{\\lambda\\in[0,1]}|B_n f(\\lambda)-f(\\lambda)|$$\n   exist at all the indicated scales and the corrected sequence has the stated properties.",
+      "id": "maximum-error-assertion",
+      "lean_fragment": "      ∃ K : ℕ, 1 ≤ K ∧ ∀ k : ℕ, K ≤ k → |(g k).eval x - f x| < ε)\n  (∀ f : ℝ → ℝ, admissible f →\n    ∃ errors : ℕ → ℝ,\n      (∀ k : ℕ, 1 ≤ k → maxError f (2 ^ k) (errors k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Midpoint-error correction.** For every such $f$ symmetric about $1/2$, the sequence\n   $$g_n=B_n f-|B_n f(1/2)-f(1/2)|$$\n   has the stated properties.",
+      "id": "midpoint-error-assertion",
+      "lean_fragment": "      approximation f (fun k => bernstein (2 ^ k) f - C (errors k))) ∧\n  (∀ f : ℝ → ℝ, admissible f →\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, f (1 - x) = f x) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ca850e716d31087c7d862da39e2d96661f45dc1",
+  "reading": {
+    "en": {
+      "contribution": "The target records both of Occil’s universal assertions. It specifies the sampled polynomial, the closed interval, the positive dyadic scales, the attained maximum in the first assertion, the symmetry and midpoint error in the second, and the coefficient condition at twice the current representation degree.",
+      "credit": "Peter Occil posed both assertions and credits Jessica Taylor with the quadratic counterexample she communicated on November 3, 2026. Haobo Ma and Wenlin Zhang give a written refutation for a family of symmetric strictly convex quadratics in their second Mathesis version. The fixed Trureturing development formally refutes the coefficient requirements at the first doubling.",
+      "motivation": "Constructing a Bernoulli factory can require the differences of successive lower approximating polynomials to have nonnegative coefficients in a prescribed Bernstein representation. Occil asks whether two corrections of the Bernstein sampling polynomial achieve this for convex functions.",
+      "statement": "For $n\\ge 1$, use the normalized Bernstein basis and sampling operator\n$$\nb_{n,j}(x)=\\binom nj x^j(1-x)^{n-j},\\qquad\nB_n f(x)=\\sum_{j=0}^n f(j/n)b_{n,j}(x).\n$$\nConsider Occil’s following two universal claims. In each claim the corrected polynomials $g_n$, for $n=2^k$ and $k\\ge 1$, are asserted to have a representation in Bernstein form of degree $n$, to satisfy $g_n(x)\\le f(x)$ on $[0,1]$ and $g_n(x)\\to f(x)$ at every $x\\in[0,1]$, and to have increments with a nonnegative Bernstein coefficient vector at representation degree exactly $2n$. That last condition means\n$$\ng_{2n}(x)-g_n(x)=\\sum_{j=0}^{2n} a_j b_{2n,j}(x),\\qquad a_j\\ge 0\\quad(0\\le j\\le 2n),\n$$\nas a polynomial identity.\n\n1. **Maximum-error correction.** For every convex $f:[0,1]\\to(0,1]$, the maxima in\n   $$g_n=B_n f-\\max_{\\lambda\\in[0,1]}|B_n f(\\lambda)-f(\\lambda)|$$\n   exist at all the indicated scales and the corrected sequence has the stated properties.\n2. **Midpoint-error correction.** For every such $f$ symmetric about $1/2$, the sequence\n   $$g_n=B_n f-|B_n f(1/2)-f(1/2)|$$\n   has the stated properties.",
+      "title": "Occil’s two convex Bernstein correction conjectures"
+    },
+    "zh": {
+      "contribution": "目标以两项全称断言的合取登记原问题，明确采样多项式、闭区间、从二开始的倍增尺度、第一项的可达最大误差、第二项的对称假设和中点误差，以及在当前次数两倍的 Bernstein 表示中的系数条件。",
+      "credit": "Peter Occil 提出两项断言，并记载 Jessica Taylor 在二零二六年十一月三日通报了二次函数反例。Haobo Ma 和 Wenlin Zhang 在 Mathesis 预印本第二版中将书面否证推广到一族对称严格凸二次函数。固定版 Trureturing 形式化核验了首次倍增时两种修正的系数反例。",
+      "motivation": "构造伯努利工厂时，可能需要相邻下逼近多项式之差在指定次数的 Bernstein 表示中系数均非负。Occil 询问对凸函数的 Bernstein 采样多项式施行两种误差修正，是否能满足这项要求。",
+      "statement": "对 $n\\ge 1$，采用归一化的 Bernstein 基及采样算子\n$$\nb_{n,j}(x)=\\binom nj x^j(1-x)^{n-j},\\qquad\nB_n f(x)=\\sum_{j=0}^n f(j/n)b_{n,j}(x).\n$$\n考察 Occil 的下列两个全称断言。每个断言都要求对 $n=2^k$、$k\\ge 1$，修正后的多项式 $g_n$ 可表示为 $n$ 次 Bernstein 形式，在 $[0,1]$ 上满足 $g_n(x)\\le f(x)$ 并在每一点 $x\\in[0,1]$ 满足 $g_n(x)\\to f(x)$，且相邻尺度之差在恰为 $2n$ 次的 Bernstein 表示中系数均非负。最后一项要求存在如下多项式恒等式\n$$\ng_{2n}(x)-g_n(x)=\\sum_{j=0}^{2n} a_j b_{2n,j}(x),\\qquad a_j\\ge 0\\quad(0\\le j\\le 2n).\n$$\n\n1. **最大误差修正。** 对每个凸函数 $f:[0,1]\\to(0,1]$，下式中的最大值在所有指定尺度上都能取到，而且修正序列具有上述性质。\n   $$g_n=B_n f-\\max_{\\lambda\\in[0,1]}|B_n f(\\lambda)-f(\\lambda)|.$$\n2. **中点误差修正。** 对每个还关于 $1/2$ 对称的这类函数 $f$，下列序列具有上述性质。\n   $$g_n=B_n f-|B_n f(1/2)-f(1/2)|.$$",
+      "title": "Occil 的两种凸函数 Bernstein 修正猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210929-0C08-OccilConvexBernsteinCorrections",
+  "review_scope": {
+    "boundary_cases": "The first represented degree is two. Both interval endpoints enter the range, convexity, lower bound, limit and maximum conditions. The maximum must be attained, and symmetry includes the endpoints.",
+    "correspondence": {
+      "conclusion": "Both corrected sequences are asserted to have the prescribed Bernstein form, lie below the input and converge pointwise, with every increment admitting a nonnegative coefficient vector in the exact doubled representation degree.",
+      "correspondence": "The frozen manuscript and Lean require the same two error recipes and the same shared obligations. Lean indexes by the dyadic exponent and represents exact degree conditions through vectors indexing the entire corresponding basis.",
+      "definitions": "The target gives the normalized operator, real coefficient realization, attained maximum of absolute error, midpoint absolute error, and pointwise lower approximation on the dyadic scales.",
+      "hypotheses": "Each input is real valued, convex on the closed unit interval and strictly positive there with values at most one. The midpoint branch additionally assumes reflection symmetry about one half.",
+      "reviewer": "site-review-tnJQamNxTiLjGHlR7ka7YsAue4L5qgPnqEiPoYWhbZo",
+      "scope": "This is the quoted pair of correction questions. The separately phrased Main Question asks for a construction in a wider setting. The convergence clause uses the pointwise interpretation disclosed in the manuscript.",
+      "source_statement": "Occil’s unnumbered quotation in Other Questions makes two affirmative universal assertions about specified corrections of the normalized Bernstein sampling polynomial."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its normalized Bernstein polynomials, finite sums, polynomial evaluation and real arithmetic. The separate proof handoff cites the fixed upstream refutation.",
+    "domains": "All coefficients, input values and polynomial variables are real. The function conditions quantify on the closed unit interval and finite sums include every index up to the stated representation degree.",
+    "nonvacuity": "Positive constants are admissible in both branches. The fixed convex symmetric quadratic is admissible and attains its errors at both witness scales.",
+    "preparer": "site-publication-5ca850e716d31087c7d862da39e2d96661f45dc1",
+    "reviewer": "site-review-tnJQamNxTiLjGHlR7ka7YsAue4L5qgPnqEiPoYWhbZo",
+    "source_sha256": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177",
+    "target_digest": "1290e59db82b072676cbd18b314274e7b86996521cc721e5467a6af5544d58ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Occil"
+    ],
+    "locator": "Open Questions on the Bernoulli Factory Problem, Other Questions, unnumbered quotation introduced by “On the statement” in the December 9, 2026 version",
+    "path": "README.md",
+    "prior_credit": "Peter Occil posed both claims and credits Jessica Taylor with the quadratic counterexample she communicated on November 3, 2026. Haobo Ma and Wenlin Zhang published a written refutation of the coefficient requirement in both branches and extended the counterexample to a family of symmetric strictly convex quadratics in their Mathesis preprint, version 2, November 29, 2026, Zenodo DOI 10.5281/zenodo.24663756, page 1, section 1, second paragraph and page 3, Example 3. The fixed Trureturing formalization separately refutes both coefficient conditions at the first dyadic doubling.",
+    "revision": "5ca850e716d31087c7d862da39e2d96661f45dc1",
+    "sha256": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177"
+  },
+  "source_digest": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177",
+  "sources": {
+    "README.md": {
+      "sha256": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Finset\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let admissible (f : ℝ → ℝ) : Prop :=\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x ∧ f x ≤ 1) ∧\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ Set.Icc (0 : ℝ) 1,\n      ∀ t ∈ Set.Icc (0 : ℝ) 1, f (t * x + (1 - t) * y) ≤ t * f x + (1 - t) * f y)\n  let bernstein (n : ℕ) (f : ℝ → ℝ) : ℝ[X] :=\n    ∑ j ∈ range (n + 1), C (f ((j : ℝ) / n)) * bernsteinPolynomial ℝ n j\n  let maxError (f : ℝ → ℝ) (n : ℕ) (M : ℝ) : Prop :=\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, |(bernstein n f).eval x - f x| ≤ M) ∧\n    (∃ x ∈ Set.Icc (0 : ℝ) 1, |(bernstein n f).eval x - f x| = M)\n  let midpointError (f : ℝ → ℝ) (n : ℕ) : ℝ :=\n    |(bernstein n f).eval (1 / 2) - f (1 / 2)|\n  let realization (d : ℕ) (a : Fin (d + 1) → ℝ) : ℝ[X] :=\n    ∑ j : Fin (d + 1), C (a j) * bernsteinPolynomial ℝ d j\n  let nonnegativeCoefficients (d : ℕ) (p : ℝ[X]) : Prop :=\n    ∃ a : Fin (d + 1) → ℝ, p = realization d a ∧ ∀ j, 0 ≤ a j\n  let approximation (f : ℝ → ℝ) (g : ℕ → ℝ[X]) : Prop :=\n    (∀ k : ℕ, 1 ≤ k →\n      (∃ a : Fin (2 ^ k + 1) → ℝ, g k = realization (2 ^ k) a) ∧\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, (g k).eval x ≤ f x) ∧\n      nonnegativeCoefficients (2 * 2 ^ k) (g (k + 1) - g k)) ∧\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε →\n      ∃ K : ℕ, 1 ≤ K ∧ ∀ k : ℕ, K ≤ k → |(g k).eval x - f x| < ε)\n  (∀ f : ℝ → ℝ, admissible f →\n    ∃ errors : ℕ → ℝ,\n      (∀ k : ℕ, 1 ≤ k → maxError f (2 ^ k) (errors k)) ∧\n      approximation f (fun k => bernstein (2 ^ k) f - C (errors k))) ∧\n  (∀ f : ℝ → ℝ, admissible f →\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, f (1 - x) = f x) →\n    approximation f (fun k => bernstein (2 ^ k) f - C (midpointError f (2 ^ k))))\n",
+    "state": "preparing",
+    "target_digest": "1290e59db82b072676cbd18b314274e7b86996521cc721e5467a6af5544d58ca"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "伯努利工厂的构造可能要求指定次数的 Bernstein 表示具有非负系数。两个断言分别考察凸函数采样多项式采用最大误差和中点误差修正后是否满足这一要求。"
         }
       },
+      "review": {
+        "boundary_cases": "The first represented degree is two. Both interval endpoints enter the range, convexity, lower bound, limit and maximum conditions. The maximum must be attained, and symmetry includes the endpoints.",
+        "correspondence": {
+          "conclusion": "Both corrected sequences are asserted to have the prescribed Bernstein form, lie below the input and converge pointwise, with every increment admitting a nonnegative coefficient vector in the exact doubled representation degree.",
+          "correspondence": "The frozen manuscript and Lean require the same two error recipes and the same shared obligations. Lean indexes by the dyadic exponent and represents exact degree conditions through vectors indexing the entire corresponding basis.",
+          "definitions": "The target gives the normalized operator, real coefficient realization, attained maximum of absolute error, midpoint absolute error, and pointwise lower approximation on the dyadic scales.",
+          "hypotheses": "Each input is real valued, convex on the closed unit interval and strictly positive there with values at most one. The midpoint branch additionally assumes reflection symmetry about one half.",
+          "reviewer": "site-review-tnJQamNxTiLjGHlR7ka7YsAue4L5qgPnqEiPoYWhbZo",
+          "scope": "This is the quoted pair of correction questions. The separately phrased Main Question asks for a construction in a wider setting. The convergence clause uses the pointwise interpretation disclosed in the manuscript.",
+          "source_statement": "Occil’s unnumbered quotation in Other Questions makes two affirmative universal assertions about specified corrections of the normalized Bernstein sampling polynomial."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its normalized Bernstein polynomials, finite sums, polynomial evaluation and real arithmetic. The separate proof handoff cites the fixed upstream refutation.",
+        "domains": "All coefficients, input values and polynomial variables are real. The function conditions quantify on the closed unit interval and finite sums include every index up to the stated representation degree.",
+        "evidence": {
+          "audit_sha256": "9299eaece4dc0c19c4524c9b89910b1ce6c091c515edc421438cf6fa7bfbeffe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b29f2ebbae552b36498f2cc85081f6ac0d6a46b218d34644457ed464e74ec267"
+        },
+        "nonvacuity": "Positive constants are admissible in both branches. The fixed convex symmetric quadratic is admissible and attains its errors at both witness scales.",
+        "preparer": "site-publication-5ca850e716d31087c7d862da39e2d96661f45dc1",
+        "reviewer": "site-review-tnJQamNxTiLjGHlR7ka7YsAue4L5qgPnqEiPoYWhbZo",
+        "source_sha256": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177",
+        "target_digest": "1290e59db82b072676cbd18b314274e7b86996521cc721e5467a6af5544d58ca"
+      },
       "source": {
         "authors": [
           "Peter Occil"
@@ -34,7 +58,7 @@
         "revision": "5ca850e716d31087c7d862da39e2d96661f45dc1",
         "sha256": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1290e59db82b072676cbd18b314274e7b86996521cc721e5467a6af5544d58ca"
     }
   }

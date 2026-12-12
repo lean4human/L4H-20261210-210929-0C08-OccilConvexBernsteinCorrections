@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint indices take the samples at zero and one. The remaining indices give interior samples.",
+      "clause": "normalized-sampling",
+      "conclusion": "The resulting polynomial evaluates to the sampled Bernstein operator described before Main Question.",
+      "definitions": "The Mathlib Bernstein polynomial supplies the binomial factor and the two powers in Occil’s normalized basis. The constant polynomial at each term carries the corresponding real sample value.",
+      "dependencies": "The target uses Mathlib real polynomials, normalized Bernstein basis polynomials, and finite sums.",
+      "hypotheses": "The sampling rule is used at positive dyadic degrees, where division by the real cast of the degree is defined with nonzero denominator.",
+      "nonvacuity": "The first two scales give the degree two and degree four operators used in the fixed counterexample.",
+      "quantifiers": "At each used degree the sum takes every index from zero through that degree, inclusive.",
+      "scope_and_credit": "Occil sets out the normalized basis and sampling convention immediately before Main Question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input endpoints and weights zero and one are included. The output value one is allowed.",
+      "clause": "admissible-convex-functions",
+      "conclusion": "The predicate supplies exactly the interval range and convexity required in both universal branches.",
+      "definitions": "The admissibility predicate combines a strict positive lower bound, a weak upper bound of one, and the convex interpolation inequality.",
+      "dependencies": "The formula uses the real closed interval and arithmetic. Closure of that interval under convex combinations keeps the interpolation point in the domain.",
+      "hypotheses": "The Lean real function is defined globally for convenience. Every value used by the domain conditions and sampled approximants is at a point in the unit interval.",
+      "nonvacuity": "The archived real quadratic meets these requirements and also satisfies the additional midpoint symmetry.",
+      "quantifiers": "Both branches quantify over every real function restricted to the closed interval. Its range condition covers every interval point, and convexity covers every pair of interval points and every interval weight.",
+      "scope_and_credit": "Occil specifies the range and convexity in the first assertion. The second inherits both and adds symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial degree is two, and the lower bound applies at both endpoints as well as the interior.",
+      "clause": "dyadic-representation-and-lower-bound",
+      "conclusion": "The corrected polynomial has the requested Bernstein form at each dyadic scale and lies at or below the function throughout the closed interval.",
+      "definitions": "A Bernstein representation of the specified degree is a polynomial sum with one real coefficient per normalized basis index. The representation allows polynomials of smaller algebraic degree.",
+      "dependencies": "The finite real coefficient vector uses exactly one entry per Bernstein basis element of the prescribed representation degree.",
+      "hypotheses": "These obligations concern the corrected sequence in either branch. The lower bound compares its evaluation with the same input function.",
+      "nonvacuity": "Positive constant functions satisfy the admissibility conditions and give constant corrected approximants with zero error.",
+      "quantifiers": "For every natural exponent at least one, there is a real coefficient vector at that dyadic degree, and the lower bound holds at every interval point.",
+      "scope_and_credit": "Occil’s quotation asks for degree specific Bernstein form and convergence from below. The list in Main Question also uses the sequence beginning at degree two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can start at the first allowed exponent. Both interval endpoints are subject to convergence.",
+      "clause": "pointwise-convergence",
+      "conclusion": "The polynomial values tend to the given function at every point of the closed interval while staying below it at all used scales.",
+      "definitions": "Convergence is expressed by an absolute difference smaller than the tolerance. The preceding lower bound makes this convergence from below.",
+      "dependencies": "This is a real epsilon definition on the dyadic tail. It requires only real absolute value and the natural index order.",
+      "hypotheses": "The condition applies to both corrected sequences. The threshold may depend on the point and its tolerance.",
+      "nonvacuity": "A zero error for a constant function is below each positive tolerance, so the limit obligations can be satisfied.",
+      "quantifiers": "Each interval point and each positive real tolerance are quantified before a natural threshold is chosen. Every exponent at or beyond the threshold must meet that tolerance.",
+      "scope_and_credit": "The quotation gives convergence from below and leaves the mode unspecified. Both languages disclose the pointwise interpretation. The fixed coefficient obstruction applies independently of the mode of convergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first increment goes from degree two to degree four, and the coefficient condition includes both endpoint basis indices.",
+      "clause": "exact-doubling-increment",
+      "conclusion": "Lean requires a nonnegative coefficient representation at exactly the stated degree for each increment.",
+      "definitions": "The finite vector realizes the difference as a polynomial identity. Indexing by the successor exponent gives the doubled scale.",
+      "dependencies": "The predicate uses polynomial equality and the normalized basis. It expresses a coefficient constraint on the whole vector.",
+      "hypotheses": "The increment uses the next corrected polynomial minus the current one, with the required representation degree fixed at twice the current dyadic degree.",
+      "nonvacuity": "The fixed quadratic meets the hypotheses and its degree four increment has a negative middle coefficient, as verified in the archived refutation.",
+      "quantifiers": "Every allowed exponent has an increment. At the prescribed doubled degree the existence quantifier covers the entire real coefficient vector, and every entry must be nonnegative.",
+      "scope_and_credit": "The exact doubled degree is present in Occil’s quotation. Taylor’s example and the later written and formal refutations address this same requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both interval endpoints are included in the maximum search, and the first scale is degree two. An attained maximum is an explicit obligation.",
+      "clause": "maximum-error-assertion",
+      "conclusion": "The corrected sequence is required to have the shared representation, lower bound, convergence, and nonnegative coefficient increments.",
+      "definitions": "The error term is the attained maximum over the closed interval. Lean embeds that real number as a constant polynomial to subtract from the sampled polynomial.",
+      "dependencies": "The maximum predicate uses pointwise real absolute error and existence of an attainer. Its value feeds the shared polynomial approximation predicate.",
+      "hypotheses": "Convexity and the stated range apply. The quotation supplies no continuity or symmetry condition for this branch.",
+      "nonvacuity": "The archived quadratic has attained maxima at the midpoint in both degrees used by the refutation, so that obstruction is within the prescribed correction.",
+      "quantifiers": "For every admissible function there must exist an error sequence. At every used exponent, its error must bound all absolute errors and be attained at some interval point.",
+      "scope_and_credit": "This is the first of Occil’s two universal assertions, recorded in its affirmative direction. The reported Taylor example and the written and Lean refutations belong to its later resolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflection exchanges zero and one and fixes one half. Degree two is the initial sampling scale.",
+      "clause": "midpoint-error-assertion",
+      "conclusion": "The midpoint corrected sequence is required to satisfy the same representation, lower bound, convergence and exact degree coefficient conditions.",
+      "definitions": "The midpoint is one half. The correction subtracts the absolute sampling error evaluated at that single point from each sampled polynomial.",
+      "dependencies": "The midpoint definition uses evaluation, real absolute value and constant subtraction. The shared approximation predicate supplies the remaining obligations.",
+      "hypotheses": "The function inherits the range and convexity conditions. Reflection symmetry is an additional premise only in this branch.",
+      "nonvacuity": "The archived quadratic is symmetric about one half. Its absolute midpoint errors at both witness scales are the attained maxima used in the first branch.",
+      "quantifiers": "Every admissible function that agrees with its reflection at every interval point is subject to the midpoint correction, at all allowed dyadic scales.",
+      "scope_and_credit": "This is Occil’s second affirmative assertion, introduced by The same is true. The fixed upstream file independently verifies the failure of this branch’s coefficient condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b29f2ebbae552b36498f2cc85081f6ac0d6a46b218d34644457ed464e74ec267",
+  "repository": "lean4human/L4H-20261210-210929-0C08-OccilConvexBernsteinCorrections",
+  "reviewer_operation": "site-review-tnJQamNxTiLjGHlR7ka7YsAue4L5qgPnqEiPoYWhbZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original author’s corrected sequence quotation in the December 9 version against the frozen bilingual manuscript and Lean bytes. The seven clauses account for normalized sampling, the convex positive range, dyadic representation and ordering, pointwise convergence from below, the exact degree increment, and the two error prescriptions with their distinct quantifiers. The affirmative conjunction registers both assertions. The archive supplies the prior counterexample and the separate written and formal refutations.",
+  "source_digest": "7b75f78e582bbd004bfe65199bca15188826930bf25ba4ff4c5faf22013b4177",
+  "target_id": "proposition"
+}
